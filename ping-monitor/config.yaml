@@ -1,0 +1,25 @@
+# config.yaml - programer-75/ping-monitor v2.0
+telegram:
+  bot_token: "123456:ABC-DEF1234ghIkl-zyx57W2v1u123ew11"
+  chat_id: "-1001234567890"
+
+monitor:
+  interval: 15          # ثانیه
+  timeout: 3
+  retry: 2
+  threads: 20
+
+servers:
+  - name: "VPS-Tehran"
+    host: "185.123.45.67"
+    type: "ping"
+    port: null
+  - name: "Website"
+    host: "programer-75.ir"
+    type: "http"
+    port: 443
+    path: "/"
+  - name: "SSH-Server"
+    host: "192.168.1.10"
+    type: "tcp"
+    port: 22

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>ping-monitor v2.0 | programer-75</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>Shield</text></svg>">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>ping-monitor v2.0</h1>
+            <p>مانیتورینگ هوشمند سرورها — <strong>programer-75</strong></p>
+        </header>
+
+        <div class="servers-grid" id="servers-grid">
+            {% for server in servers %}
+            <div class="server-card {{ 'up' if server.status else 'down' }}">
+                <div class="server-name">{{ server.name }}</div>
+                <div class="server-host">{{ server.host }} {% if server.type != 'ping' %}({{ server.type|upper }}){% endif %}</div>
+                <div class="status {{ 'up' if server.status else 'down' }}">
+                    {{ 'آنلاین' if server.status else 'آفلاین' }}
+                </div>
+                <small>آخرین چک: {{ server.last_check }}</small>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="chart-container">
+            <canvas id="uptimeChart"></canvas>
+        </div>
+
+        <footer>
+            ساخته شده با ❤️ در ایران — 
+            <a href="https://github.com/programer-75" target="_blank">programer-75</a>
+        </footer>
+    </div>
+
+    <script>
+        const chartCtx = document.getElementById('uptimeChart').getContext('2d');
+        let chart;
+
+        function updateDashboard() {
+            fetch('/api/status')
+                .then(r => r.json())
+                .then(data => {
+                    // آپدیت کارت‌ها
+                    const grid = document.getElementById('servers-grid');
+                    grid.innerHTML = '';
+                    data.servers.forEach(s => {
+                        const card = document.createElement('div');
+                        card.className = `server-card ${s.status ? 'up' : 'down'}`;
+                        card.innerHTML = `
+                            <div class="server-name">${s.name}</div>
+                            <div class="server-host">${s.host} ${s.type !== 'ping' ? '('+s.type.toUpperCase()+')' : ''}</div>
+                            <div class="status ${s.status ? 'up' : 'down'}">${s.status ? 'آنلاین' : 'آفلاین'}</div>
+                            <small>آخرین چک: ${new Date(s.last_check).toLocaleString('fa-IR')}</small>
+                        `;
+                        grid.appendChild(card);
+                    });
+
+                    // آپدیت چارت
+                    const labels = data.history.slice().reverse().map(h => new Date(h.timestamp).toLocaleTimeString('fa-IR'));
+                    const datasets = {};
+                    data.history.forEach(h => {
+                        if (!datasets[h.name]) datasets[h.name] = { data: [], label: h.name, borderColor: h.status ? '#00ff88' : '#ff3b30', fill: false };
+                        datasets[h.name].data.push(h.status ? 1 : 0);
+                    });
+
+                    if (chart) chart.destroy();
+                    chart = new Chart(chartCtx, {
+                        type: 'line',
+                        data: { labels, datasets: Object.values(datasets) },
+                        options: {
+                            responsive: true,
+                            plugins: { title: { display: true, text: 'وضعیت ۲۴ ساعت اخیر' } },
+                            scales: { y: { min: 0, max: 1, ticks: { callback: v => v ? 'UP' : 'DOWN' } } }
+                        }
+                    });
+                });
+        }
+
+        // آپدیت هر ۱۵ ثانیه
+        setInterval(updateDashboard, 15000);
+        updateDashboard();
+    </script>
+</body>
+</html>

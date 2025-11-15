@@ -1,0 +1,182 @@
+/* static/style.css - programer-75/ping-monitor v2.1 */
+/* رفع کامل RTL + خطاهای CSS */
+
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    color: #f0f0f0;
+    min-height: 100vh;
+    direction: rtl;
+    text-align: right;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 25px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(8px);
+}
+
+header h1 {
+    font-size: 2.5rem;
+    color: #00ff88;
+    text-shadow: 0 0 12px rgba(0, 255, 136, 0.5);
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #bbbbbb;
+    font-size: 1.1rem;
+}
+
+.servers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 22px;
+    margin-bottom: 40px;
+}
+
+.server-card {
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 14px;
+    padding: 22px;
+    border: 1px solid rgba(0, 255, 136, 0.2);
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    text-align: right;
+}
+
+.server-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 35px rgba(0, 255, 136, 0.25);
+}
+
+.server-card.up {
+    border-color: #00ff88;
+    box-shadow: 0 0 22px rgba(0, 255, 136, 0.35);
+}
+
+.server-card.down {
+    border-color: #ff3b30;
+    box-shadow: 0 0 22px rgba(255, 59, 48, 0.35);
+}
+
+.server-name {
+    font-weight: 700;
+    font-size: 1.35rem;
+    margin-bottom: 8px;
+    color: #ffffff;
+}
+
+.server-host {
+    color: #cccccc;
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+    word-break: break-all;
+}
+
+.status {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    min-width: 80px;
+    text-align: center;
+}
+
+.status.up {
+    background: rgba(0, 255, 136, 0.2);
+    color: #00ff88;
+    border: 1px solid #00ff88;
+}
+
+.status.down {
+    background: rgba(255, 59, 48, 0.2);
+    color: #ff3b30;
+    border: 1px solid #ff3b30;
+}
+
+small {
+    color: #999999;
+    font-size: 0.85rem;
+    display: block;
+    margin-top: 10px;
+}
+
+.chart-container {
+    background: rgba(255, 255, 255, 0.06);
+    padding: 28px;
+    border-radius: 16px;
+    margin-top: 30px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+}
+
+.chart-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #00ff88;
+    font-size: 1.4rem;
+}
+
+footer {
+    text-align: center;
+    margin-top: 60px;
+    padding: 20px;
+    color: #777777;
+    font-size: 0.95rem;
+}
+
+footer a {
+    color: #00ff88;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+footer a:hover {
+    color: #00cc70;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .servers-grid {
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    header h1 { font-size: 2rem; }
+    header p { font-size: 1rem; }
+    .servers-grid { 
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+    .server-card {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container { padding: 15px; }
+    header { padding: 20px; }
+}
